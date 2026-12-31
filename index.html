@@ -1340,7 +1340,7 @@ service cloud.firestore {
 
       const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
       try {
-        if (isMobile) {
+        if (false) {
           showToast('Перенаправлення на сторінку входу Google...', 'info');
           await fbAuthApi.signInWithRedirect(auth, googleProvider);
           return null;
