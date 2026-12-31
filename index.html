@@ -1519,7 +1519,7 @@ service cloud.firestore {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = `card-surface card-interactive w-full text-left rounded-3xl p-5 flex flex-col justify-between cursor-pointer ${
-          isInjury ? 'md:col-span-2 lg:col-span-3 burgundy-card-accent min-h-[195px]' : 'min-h-[235px]'
+          isInjury ? 'burgundy-card-accent min-h-[195px]' : 'min-h-[235px]'
         } ${isVoted ? 'border-emerald-500/40' : ''}`;
 
         card.innerHTML = `
