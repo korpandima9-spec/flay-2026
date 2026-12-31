@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FLAY AWARDS 2026 — Офіційне голосування</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090c'/%3E%3Cpath d='M9 10H7a2 2 0 0 0 0 4h2m14-4h2a2 2 0 0 1 0 4h-2M10 24h12M13 18v3m6-3v3M10 8h12v5a6 6 0 0 1-12 0V8z' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (with Cyrillic support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#08090c',
+            surface: '#111319',
+            surfaceLight: '#161922',
+            borderSubtle: 'rgba(255, 255, 255, 0.08)',
+            ivory: '#F4F1EA',
+            slateMuted: '#8E94A0',
+            gold: {
+              300: '#f1d176',
+              400: '#e2bd52',
+              500: '#d4af37',
+              600: '#9c7a1f',
+            },
+            silver: '#c0c7d1',
+            bronze: '#cd8c52',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #08090c;
+      color: #F4F1EA;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% -10%, rgba(212, 175, 55, 0.14), transparent 68%),
+        radial-gradient(circle at 12% 24%, rgba(241, 209, 118, 0.05), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(156, 122, 31, 0.05), transparent 44%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(17, 19, 25, 0.94), rgba(12, 14, 19, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 18px 36px -18px rgba(212, 175, 55, 0.24);
+    }
+
+    .nominee-btn {
+      background: rgba(17, 19, 25, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .nominee-btn:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      background: rgba(22, 25, 34, 0.98);
+    }
+
+    .nominee-btn:active {
+      transform: scale(0.985);
+    }
+
+    .rank-1-card {
+      border-color: #d4af37 !important;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(17, 19, 25, 0.98)) !important;
+      box-shadow: 0 0 0 1px rgba(241, 209, 118, 0.42), 0 12px 28px -12px rgba(212, 175, 55, 0.34);
+    }
+
+    .rank-2-card {
+      border-color: #c0c7d1 !important;
+      background: linear-gradient(145deg, rgba(192, 199, 209, 0.13), rgba(17, 19, 25, 0.98)) !important;
+      box-shadow: 0 0 0 1px rgba(192, 199, 209, 0.34), 0 12px 28px -12px rgba(192, 199, 209, 0.2);
+    }
+
+    .rank-3-card {
+      border-color: #cd8c52 !important;
+      background: linear-gradient(145deg, rgba(205, 140, 82, 0.15), rgba(17, 19, 25, 0.98)) !important;
+      box-shadow: 0 0 0 1px rgba(205, 140, 82, 0.38), 0 12px 28px -12px rgba(205, 140, 82, 0.28);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #f8e59b 0%, #f1d176 36%, #d4af37 74%, #9c7a1f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f1d176 0%, #d4af37 56%, #9c7a1f 100%);
+      color: #08090c;
+      box-shadow: 0 10px 24px -10px rgba(212, 175, 55, 0.48);
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .burgundy-card-accent {
+      border-color: rgba(225, 29, 72, 0.28);
+      background: linear-gradient(145deg, rgba(136, 19, 55, 0.16), rgba(17, 19, 25, 0.96) 58%, rgba(212, 175, 55, 0.08));
+    }
+
+    .burgundy-card-accent:hover {
+      border-color: rgba(244, 63, 94, 0.55);
+      box-shadow: 0 18px 36px -18px rgba(244, 63, 94, 0.24);
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: viewFadeIn 0.22s ease forwards;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #08090c; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500/30 selection:text-gold-300">
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="card-surface w-full max-w-md rounded-3xl p-6 border-gold-500/40 shadow-2xl fade-in" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-300 mb-1">Підтвердження вибору</div>
+          <h3 id="confirm-modal-title" class="font-display text-lg font-bold text-ivory leading-snug">Відправити ваш голос?</h3>
+        </div>
+        <button id="confirm-modal-close" type="button" aria-label="Закрити" class="w-8 h-8 rounded-lg bg-surface hover:bg-surfaceLight border border-borderSubtle text-slateMuted hover:text-ivory flex items-center justify-center transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p id="confirm-modal-category" class="text-xs text-slateMuted mb-4"></p>
+      <div id="confirm-modal-list" class="space-y-2.5 mb-5"></div>
+
+      <p id="confirm-modal-auth-note" class="text-[11px] text-slateMuted leading-relaxed mb-5">
+        Після відправки бюлетень у цій номінації буде зафіксовано. Змінити або повторно надіслати голос неможливо.
+      </p>
+
+      <div class="flex flex-col-reverse sm:flex-row gap-2.5">
+        <button id="confirm-modal-cancel" type="button" class="w-full sm:w-1/2 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition">
+          Назад
+        </button>
+        <button id="confirm-modal-submit" type="button" class="btn-gold w-full sm:w-1/2 py-3 rounded-xl text-xs sm:text-sm font-bold">
+          Підтвердити голос
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-borderSubtle bg-[#08090c]/90 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Emblem -->
+      <button
+        id="nav-brand-btn"
+        type="button"
+        class="flex items-center gap-2.5 min-w-0 text-left hover:opacity-90 transition shrink-0"
+      >
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/20 shrink-0">
+          <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-display font-bold text-xs sm:text-sm tracking-wide gold-text leading-tight">FLAY AWARDS 2026</div>
+          <div class="text-[10px] sm:text-[11px] text-slateMuted leading-tight truncate">Офіційне голосування</div>
+        </div>
+      </button>
+
+      <!-- Right: Auth Button / User Chip -->
+      <div id="header-auth-area" class="flex items-center gap-2 shrink-0"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-40">
+    <!-- Loading State -->
+    <div id="loading-view" class="py-24 flex flex-col items-center justify-center text-center">
+      <div class="w-9 h-9 border-2 border-gold-500/20 border-t-gold-400 rounded-full animate-spin mb-4"></div>
+      <p class="text-slateMuted text-sm">Завантаження FLAY AWARDS 2026...</p>
+    </div>
+
+    <!-- Firebase Unauthorized Domain / Connection Warning Banner -->
+    <div id="firebase-warning-banner" class="hidden mb-6 p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-100 text-xs sm:text-sm">
+      <div class="flex items-start gap-3">
+        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        <div class="flex-1 space-y-2">
+          <div id="firebase-warning-title" class="font-semibold text-ivory">Попередження Firebase</div>
+          <p id="firebase-warning-text" class="text-zinc-300 leading-relaxed"></p>
+          <button
+            id="enable-offline-btn"
+            type="button"
+            class="hidden px-3.5 py-1.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/40 text-gold-300 font-semibold text-xs transition"
+          >
+            Переглянути в локальному режимі
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offline Sandbox Fallback Banner (only shown if Firebase SDK fails to load) -->
+    <div id="offline-mode-banner" class="hidden mb-6 px-4 py-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-2 font-medium">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        Локальний режим перегляду: Firebase SDK недоступний у цьому середовищі. Голоси не надсилаються на сервер.
+      </span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: #menu — ALL 10 ACTIVE NOMINATIONS                           -->
+    <!-- =================================================================== -->
+    <section id="menu-view" class="hidden fade-in">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-[11px] font-semibold uppercase tracking-wider mb-4">
+          Сезон 2026
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight gold-text mb-3 leading-tight">
+          FLAY AWARDS 2026
+        </h1>
+        <p class="text-slateMuted text-sm sm:text-base leading-relaxed">
+          Оберіть номінацію та визначте свій топ-3:
+          <span class="text-gold-300 font-medium">1 місце — 3 бали</span>,
+          <span class="text-silver font-medium">2 місце — 2 бали</span>,
+          <span class="text-bronze font-medium">3 місце — 1 бал</span>.
+        </p>
+      </div>
+
+      <!-- Overall Progress & Quick Jump -->
+      <div class="card-surface rounded-2xl p-4 sm:p-5 mb-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="text-[11px] uppercase tracking-wider text-slateMuted font-semibold">Ваш прогрес</span>
+            <span id="menu-progress-pill" class="px-2.5 py-0.5 rounded-full bg-gold-500/12 border border-gold-500/35 text-gold-300 text-xs font-semibold tabular-nums">
+              0 з 10 номінацій проголосовано
+            </span>
+          </div>
+          <div class="w-full max-w-md h-2 rounded-full bg-white/[0.08] overflow-hidden mb-1.5">
+            <div id="menu-progress-bar" class="h-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div id="menu-status-text" class="text-xs text-slateMuted">Оберіть номінацію нижче, щоб віддати свій голос.</div>
+        </div>
+
+        <button
+          id="menu-quick-start-btn"
+          type="button"
+          class="btn-gold px-5 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shrink-0"
+        >
+          <span>Перейти до голосування</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 10-Card Grid: 1x10 mobile, 2x5 tablet, 3x3 + full-width 10th desktop -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <p class="mt-7 text-center text-xs text-slateMuted">
+        Загальні результати та чужі бюлетені приховані до офіційного оголошення переможців.
+      </p>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: #vote/<categoryId> — TOP-3 RANKED VOTING                    -->
+    <!-- =================================================================== -->
+    <section id="voting-view" class="hidden fade-in">
+      <!-- Top Navigation Bar inside Voting View -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <button
+          id="vote-back-btn"
+          type="button"
+          class="self-start px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition inline-flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span>Усі номінації</span>
+        </button>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <label for="vote-category-select" class="sr-only">Вибір номінації</label>
+          <select
+            id="vote-category-select"
+            class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-surface border border-gold-500/35 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold-400"
+          ></select>
+        </div>
+      </div>
+
+      <!-- Category Header -->
+      <div class="mb-6 pb-5 border-b border-borderSubtle">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="vote-cat-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-[11px] font-semibold uppercase tracking-wider"></span>
+          <span id="vote-cat-tag" class="hidden px-2.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-[11px] font-bold uppercase tracking-wider"></span>
+        </div>
+        <h1 id="vote-cat-title" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ivory mb-2 leading-tight"></h1>
+        <p id="vote-cat-desc" class="text-slateMuted text-sm sm:text-base max-w-2xl leading-relaxed mb-4"></p>
+
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-borderSubtle text-xs text-ivory">
+          <span class="text-gold-300 font-semibold">1 місце: 3 бали</span>
+          <span class="text-slateMuted">·</span>
+          <span class="text-silver font-semibold">2 місце: 2 бали</span>
+          <span class="text-slateMuted">·</span>
+          <span class="text-bronze font-semibold">3 місце: 1 бал</span>
+        </div>
+      </div>
+
+      <!-- Optional Search Bar for 10+ Nominees -->
+      <div id="vote-search-wrap" class="hidden mb-5">
+        <div class="relative w-full sm:w-80">
+          <svg class="w-4 h-4 text-slateMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="vote-search-input"
+            type="text"
+            placeholder="Пошук номінанта..."
+            class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-surface border border-borderSubtle text-xs sm:text-sm text-ivory placeholder:text-slateMuted focus:outline-none focus:border-gold-500/70"
+          />
+        </div>
+      </div>
+
+      <!-- Nominees Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-3 px-0.5">
+          <h2 id="vote-grid-heading" class="text-xs uppercase tracking-wider text-slateMuted font-semibold">Номінанти</h2>
+          <span id="vote-progress-text" class="text-xs text-slateMuted font-medium tabular-nums">Обрано: 0 / 3</span>
+        </div>
+        <div id="nominees-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2B: RECEIPT VIEW (ALREADY VOTED)                               -->
+    <!-- =================================================================== -->
+    <section id="voted-view" class="hidden fade-in max-w-xl mx-auto py-3 sm:py-6">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <button
+          id="voted-back-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition inline-flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span>Усі номінації</span>
+        </button>
+        <select
+          id="voted-category-select"
+          class="w-52 sm:w-64 px-3 py-2 rounded-xl bg-surface border border-borderSubtle text-xs text-ivory focus:outline-none focus:border-gold-500/70"
+        ></select>
+      </div>
+
+      <div class="card-surface rounded-3xl p-6 sm:p-8 border-gold-500/35">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center mx-auto mb-5">
+          <svg class="w-7 h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-center gold-text mb-2">
+          Ваш голос зараховано
+        </h2>
+        <p id="voted-subtitle" class="text-slateMuted text-sm text-center mb-6 leading-relaxed"></p>
+
+        <div class="rounded-2xl bg-obsidian/90 border border-borderSubtle p-4 sm:p-5 mb-6">
+          <div class="flex items-center justify-between gap-2 text-xs text-slateMuted pb-3 mb-3 border-b border-borderSubtle">
+            <span id="voted-cat-label" class="font-semibold text-ivory truncate"></span>
+            <span id="voted-voter-label" class="truncate max-w-[160px] shrink-0"></span>
+          </div>
+          <div id="voted-summary-list" class="space-y-2.5"></div>
+          <div class="mt-3 pt-3 border-t border-borderSubtle flex items-center justify-between text-[11px] text-slateMuted">
+            <span>Час фіксації</span>
+            <span id="voted-timestamp" class="text-ivory tabular-nums">—</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <button
+            id="voted-next-btn"
+            type="button"
+            class="btn-gold w-full py-3.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
+          >
+            <span>Наступна номінація</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+          <button
+            id="voted-menu-btn"
+            type="button"
+            class="w-full py-3 rounded-xl text-xs sm:text-sm font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition"
+          >
+            До меню номінацій
+          </button>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-borderSubtle text-center text-xs text-slateMuted">
+          Загальні результати доступні лише організатору до оголошення підсумків.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: #admin — ORGANIZER ADMIN PANEL                              -->
+    <!-- =================================================================== -->
+    <section id="admin-view" class="hidden fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-gold-300 uppercase tracking-wider mb-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Панель організатора
+          </div>
+          <h2 id="admin-heading" class="font-display text-xl sm:text-2xl font-bold text-ivory">Результати FLAY AWARDS 2026</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="admin-refresh-btn"
+            type="button"
+            class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition inline-flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+            </svg>
+            <span>Оновити</span>
+          </button>
+          <button
+            id="admin-back-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition inline-flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+            <span>До меню</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Access Denied Card -->
+      <div id="admin-denied-card" class="hidden card-surface rounded-3xl p-8 text-center max-w-lg mx-auto border-rose-500/35">
+        <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h3 class="font-display text-lg font-bold text-ivory mb-2">Доступ обмежено</h3>
+        <p id="admin-denied-reason" class="text-slateMuted text-sm mb-6 leading-relaxed"></p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          <button id="admin-login-btn" type="button" class="btn-gold w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
+            Увійти через Google
+          </button>
+          <button id="admin-switch-btn" type="button" class="hidden w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition">
+            Змінити акаунт
+          </button>
+          <button id="admin-denied-back-btn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition">
+            До меню
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="admin-content" class="hidden space-y-6">
+        <!-- Overview Grid of All 10 Categories -->
+        <div class="card-surface rounded-2xl p-4 sm:p-5 border-gold-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <h3 class="font-display text-xs sm:text-sm font-bold text-ivory uppercase tracking-wider">Огляд усіх 10 номінацій</h3>
+            <span id="admin-overview-unique" class="text-xs text-gold-300 font-semibold tabular-nums">Унікальних виборців: 0</span>
+          </div>
+          <div id="admin-overview-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Tabs & Category Selector -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex gap-2 p-1 rounded-2xl bg-surface border border-borderSubtle w-fit">
+            <button
+              type="button"
+              data-admin-tab="results"
+              class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-gold-500/20 text-gold-300 border border-gold-500/40"
+            >
+              Результати
+            </button>
+            <button
+              type="button"
+              data-admin-tab="ballots"
+              class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slateMuted hover:text-ivory border border-transparent"
+            >
+              Бюлетені
+            </button>
+          </div>
+
+          <select
+            id="admin-category-select"
+            class="px-3.5 py-2 rounded-xl bg-obsidian border border-borderSubtle text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold-500/70"
+          ></select>
+        </div>
+
+        <!-- TAB 1: Results -->
+        <div id="admin-tab-results" class="space-y-6">
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="card-surface rounded-2xl p-4 sm:p-5">
+              <div class="text-[11px] text-slateMuted uppercase tracking-wider font-medium mb-1">Бюлетенів</div>
+              <div id="admin-kpi-votes" class="font-display text-2xl sm:text-3xl font-bold gold-text tabular-nums">0</div>
+              <div class="text-[11px] text-slateMuted mt-1">У вибраній категорії</div>
+            </div>
+            <div class="card-surface rounded-2xl p-4 sm:p-5">
+              <div class="text-[11px] text-slateMuted uppercase tracking-wider font-medium mb-1">Нараховано балів</div>
+              <div id="admin-kpi-points" class="font-display text-2xl sm:text-3xl font-bold text-ivory tabular-nums">0</div>
+              <div class="text-[11px] text-slateMuted mt-1">Система 3 / 2 / 1</div>
+            </div>
+            <div class="card-surface rounded-2xl p-4 sm:p-5">
+              <div class="text-[11px] text-slateMuted uppercase tracking-wider font-medium mb-1">Максимум балів</div>
+              <div id="admin-kpi-max-points" class="font-display text-2xl sm:text-3xl font-bold text-ivory tabular-nums">0</div>
+              <div class="text-[11px] text-slateMuted mt-1">6 б. на 1 бюлетень</div>
+            </div>
+            <div class="card-surface rounded-2xl p-4 sm:p-5">
+              <div class="text-[11px] text-slateMuted uppercase tracking-wider font-medium mb-1">Унікальних виборців</div>
+              <div id="admin-kpi-unique" class="font-display text-2xl sm:text-3xl font-bold text-gold-300 tabular-nums">0</div>
+              <div class="text-[11px] text-slateMuted mt-1">По всій платформі</div>
+            </div>
+          </div>
+
+          <!-- Visual Top-3 Podium -->
+          <div class="card-surface rounded-2xl p-5 sm:p-6">
+            <h3 class="font-display text-sm sm:text-base font-bold text-ivory mb-5">П'єдестал Топ-3</h3>
+            <div id="admin-podium" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end"></div>
+          </div>
+
+          <!-- Export Actions -->
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              id="admin-export-csv-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4 text-slateMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+              Експорт CSV
+            </button>
+            <button
+              id="admin-copy-tg-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 transition inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              Скопіювати для Telegram
+            </button>
+          </div>
+
+          <!-- Ranked Leaderboard Table -->
+          <div class="card-surface rounded-2xl p-5 sm:p-6">
+            <h3 class="font-display text-sm sm:text-base font-bold text-ivory mb-4">Турнірна таблиця</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[740px]">
+                <thead>
+                  <tr class="text-[11px] uppercase tracking-wider text-slateMuted border-b border-borderSubtle">
+                    <th class="py-2.5 pr-3 w-14">Місце</th>
+                    <th class="py-2.5 pr-3">Номінант</th>
+                    <th class="py-2.5 px-2 w-48">Очки</th>
+                    <th class="py-2.5 px-2 text-center">1-ші</th>
+                    <th class="py-2.5 px-2 text-center">2-гі</th>
+                    <th class="py-2.5 px-2 text-center">3-ті</th>
+                    <th class="py-2.5 pl-2 text-right w-24">Частка %</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-leaderboard-body" class="divide-y divide-borderSubtle text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Ballots -->
+        <div id="admin-tab-ballots" class="hidden">
+          <div class="card-surface rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <h3 class="font-display text-sm sm:text-base font-bold text-ivory">Індивідуальні бюлетені</h3>
+              <input
+                id="admin-search-input"
+                type="text"
+                placeholder="Пошук за ім'ям, email або номінантом..."
+                class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-obsidian border border-borderSubtle text-xs sm:text-sm text-ivory placeholder:text-slateMuted focus:outline-none focus:border-gold-500/70"
+              />
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr class="text-[11px] uppercase tracking-wider text-slateMuted border-b border-borderSubtle">
+                    <th class="py-2.5 pr-3">Виборець</th>
+                    <th class="py-2.5 px-2">Дата / Час</th>
+                    <th class="py-2.5 px-2 text-gold-300">1 місце (3 бали)</th>
+                    <th class="py-2.5 px-2 text-silver">2 місце (2 бали)</th>
+                    <th class="py-2.5 pl-2 text-bronze">3 місце (1 бал)</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-ballots-body" class="divide-y divide-borderSubtle text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Firestore Rules -->
+        <details class="card-surface rounded-2xl overflow-hidden">
+          <summary class="px-5 py-4 cursor-pointer text-xs sm:text-sm font-semibold text-gold-300 flex items-center justify-between select-none hover:bg-white/[0.02]">
+            <span>Правила безпеки Firestore</span>
+            <span class="text-xs text-slateMuted">Розгорнути</span>
+          </summary>
+          <div class="px-5 pb-5 pt-4 border-t border-borderSubtle">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs text-slateMuted">Вставте у Firebase Console → Firestore Database → Rules → Publish:</span>
+              <button
+                id="copy-rules-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-semibold transition"
+              >
+                Копіювати правила
+              </button>
+            </div>
+            <pre id="firestore-rules-code" class="bg-obsidian border border-borderSubtle rounded-xl p-4 text-[11px] sm:text-xs text-ivory overflow-x-auto leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /categories/{categoryId}/votes/{voteUid} {
+      allow list: if request.auth != null
+                  && request.auth.token.email == 'korpandima9@gmail.com';
+      allow get: if request.auth != null
+                 && (request.auth.uid == voteUid
+                     || request.auth.token.email == 'korpandima9@gmail.com');
+      allow create: if request.auth != null
+                    && request.auth.uid == voteUid
+                    && request.resource.data.voterUid == request.auth.uid
+                    && request.resource.data.top1 is string
+                    && request.resource.data.top2 is string
+                    && request.resource.data.top3 is string
+                    && request.resource.data.top1 != request.resource.data.top2
+                    && request.resource.data.top1 != request.resource.data.top3
+                    && request.resource.data.top2 != request.resource.data.top3;
+      allow update, delete: if false;
+    }
+  }
+}</pre>
+          </div>
+        </details>
+
+        <!-- Connection Status -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-xl bg-surface/60 border border-borderSubtle text-xs text-slateMuted">
+          <span id="admin-connection-status" class="inline-flex items-center gap-2"></span>
+          <span>Організатор: <code class="text-gold-300">korpandima9@gmail.com</code></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Ballot Dock (shown on #vote/<categoryId>) -->
+  <div
+    id="sticky-vote-bar"
+    class="hidden fixed bottom-0 inset-x-0 z-30 border-t border-borderSubtle bg-[#08090c]/95 backdrop-blur-xl px-4 py-3 shadow-[0_-12px_32px_rgba(0,0,0,0.82)]"
+  >
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <!-- 3 Ballot Slots -->
+      <div id="dock-slots" class="grid grid-cols-3 gap-2 flex-1 min-w-0"></div>
+
+      <!-- Clear & Confirm Buttons -->
+      <div class="flex items-center justify-between lg:justify-end gap-2.5 shrink-0">
+        <button
+          id="sticky-clear-btn"
+          type="button"
+          class="hidden px-3.5 py-3 rounded-xl text-xs font-semibold bg-surface hover:bg-rose-500/15 border border-borderSubtle hover:border-rose-500/40 text-ivory hover:text-rose-300 transition shrink-0"
+        >
+          Очистити
+        </button>
+        <span id="sticky-hint" class="text-[11px] text-slateMuted lg:hidden">Оберіть ще 3</span>
+        <button
+          id="sticky-submit-btn"
+          type="button"
+          disabled
+          class="btn-gold px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold shrink-0"
+        >
+          Підтвердити голос
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-borderSubtle py-5 px-4 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slateMuted">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+        <span>FLAY AWARDS 2026 · Команда Фалефій</span>
+        <span id="footer-mode-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface border border-borderSubtle text-[11px] text-slateMuted"></span>
+      </div>
+      <button
+        id="open-admin-btn"
+        type="button"
+        class="px-3.5 py-1.5 rounded-lg text-slateMuted hover:text-gold-300 hover:bg-surface transition border border-transparent hover:border-borderSubtle inline-flex items-center gap-1.5"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Панель організатора</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Main Application ES Module -->
+  <script type="module">
+    /* =========================================================================
+       1. FIREBASE CONFIG & ORGANIZER WHITELIST
+       ========================================================================= */
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAfQK5m4rHTCrOT2LhJCvslyHYW4FGsicQ",
+      authDomain: "flay2026-915d2.firebaseapp.com",
+      projectId: "flay2026-915d2",
+      storageBucket: "flay2026-915d2.firebasestorage.app",
+      messagingSenderId: "754506515787",
+      appId: "1:754506515787:web:655fccad585da286cd14ce",
+      measurementId: "G-3KHN7SE6DX"
+    };
+
+    const ADMIN_EMAILS = ['korpandima9@gmail.com'];
+
+    /* =========================================================================
+       2. INLINE SVG ICONS
+       ========================================================================= */
+    const SVG_ICONS = {
+      goalkeeper: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M8 11h8"></path><path d="M12 7v8"></path></svg>`,
+      defender: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>`,
+      midfielder: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`,
+      forward: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>`,
+      match: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"></rect><path d="M12 5v14"></path><path d="M6 12h2"></path><path d="M16 12h2"></path></svg>`,
+      loanee: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>`,
+      goldenBoy: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+      loyal: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>`,
+      sympathy: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`,
+      injury: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>`,
+      check: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>`,
+      arrowRight: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>`,
+      close: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>`,
+    };
+
+    /* =========================================================================
+       3. ALL 10 ACTIVE NOMINATIONS
+       ========================================================================= */
+    const CATEGORIES = [
+      {
+        id: 'best-goalkeeper',
+        number: '01',
+        title: 'Найкращий воротар Фалефія',
+        subtitle: 'Оберіть трійку найкращих голкіперів команди сезону.',
+        type: 'player',
+        icon: 'goalkeeper',
+        nominees: [
+          { id: 'artem-vlasiuk', name: 'Артем Власюк', monogram: 'АВ' },
+          { id: 'illia-zharkov', name: 'Ілля Жарков', monogram: 'ІЖ' },
+          { id: 'andriukha-pabher', name: 'Андрюха Пабгер', monogram: 'АП' },
+          { id: 'tsyhan-shabanov', name: 'Циган Шабанов', monogram: 'ЦШ' },
+          { id: 'illia-turchyn', name: 'Ілля Турчин', monogram: 'ІТ' },
+          { id: 'dmytro-korpan', name: 'Дмитро Корпан', monogram: 'ДК' },
+          { id: 'artem-korfan', name: 'Артем Корфан', monogram: 'АК' },
+        ],
+      },
+      {
+        id: 'best-defender',
+        number: '02',
+        title: 'Найкращий захисник року',
+        subtitle: 'Оберіть трійку найнадійніших гравців оборони.',
+        type: 'player',
+        icon: 'defender',
+        nominees: [
+          { id: 'artem-korpan', name: 'Артем Корпан', monogram: 'АК' },
+          { id: 'dmytro-korpan', name: 'Дмитро Корпан', monogram: 'ДК' },
+          { id: 'mark-havryliuk', name: 'Марк Гаврилюк', monogram: 'МГ' },
+          { id: 'ivan-korchuk', name: 'Іван Корчук', monogram: 'ІК' },
+          { id: 'andrii-tsymbaliuk', name: 'Андрій Цимбалюк', monogram: 'АЦ' },
+          { id: 'tsyhan-shabanov', name: 'Циган Шабанов', monogram: 'ЦШ' },
+          { id: 'ivan-belik', name: 'Іван Белік', monogram: 'ІБ' },
+          { id: 'yurii-demian-bobin', name: 'Юрій-Демян Бобін', monogram: 'ЮБ' },
+          { id: 'yurii-bachynskyi', name: 'Юрій Бачинський', monogram: 'ЮБ' },
+          { id: 'artem-naida', name: 'Артем Найда', monogram: 'АН' },
+        ],
+      },
+      {
+        id: 'best-midfielder',
+        number: '03',
+        title: 'Найкращий півзахисник року',
+        subtitle: 'Оберіть трійку гравців, які тримали центр поля.',
+        type: 'player',
+        icon: 'midfielder',
+        nominees: [
+          { id: 'artem-korfan', name: 'Артем Корфан', monogram: 'АК' },
+          { id: 'mark-bashchuk', name: 'Марк Бащук', monogram: 'МБ' },
+          { id: 'artem-bulakh', name: 'Артем Булах', monogram: 'АБ' },
+          { id: 'zakhar-onyshchuk', name: 'Захар Онищук', monogram: 'ЗО' },
+          { id: 'tsyhan-shabanov', name: 'Циган Шабанов', monogram: 'ЦШ' },
+          { id: 'illia-turchyn', name: 'Ілля Турчин', monogram: 'ІТ' },
+          { id: 'artem-plat', name: 'Артем Плат', monogram: 'АП' },
+        ],
+      },
+      {
+        id: 'best-forward',
+        number: '04',
+        title: 'Найкращий нападник року',
+        subtitle: 'Оберіть трійку найнебезпечніших гравців атаки.',
+        type: 'player',
+        icon: 'forward',
+        nominees: [
+          { id: 'yaroslav-danyliuk', name: 'Ярослав Данилюк', monogram: 'ЯД' },
+          { id: 'ivan-viter', name: 'Іван Вітер', monogram: 'ІВ' },
+          { id: 'orest-lysovets', name: 'Орест Лисовець', monogram: 'ОЛ' },
+          { id: 'tsyhan-shabanov', name: 'Циган Шабанов', monogram: 'ЦШ' },
+          { id: 'illia-turchyn', name: 'Ілля Турчин', monogram: 'ІТ' },
+          { id: 'artem-korfan', name: 'Артем Корфан', monogram: 'АК' },
+          { id: 'mark-bashchuk', name: 'Марк Бащук', monogram: 'МБ' },
+        ],
+      },
+      {
+        id: 'match-of-the-year',
+        number: '05',
+        title: 'Матч року',
+        subtitle: 'Оберіть три найвидовищніші поєдинки сезону.',
+        type: 'match',
+        icon: 'match',
+        nominees: [
+          { id: 'falefiy-6-3-blank', name: 'Фалефій 6:3 Бланк', home: 'Фалефій', score: '6:3', away: 'Бланк', result: 'Перемога' },
+          { id: 'falefiy-9-4-chemodan', name: 'Фалефій 9:4 Чемодан', home: 'Фалефій', score: '9:4', away: 'Чемодан', result: 'Перемога' },
+          { id: 'falefiy-13-6-blank', name: 'Фалефій 13:6 Бланк', home: 'Фалефій', score: '13:6', away: 'Бланк', result: 'Перемога' },
+          { id: 'falefiy-8-5-perchatka', name: 'Фалефій 8:5 Перчатка', home: 'Фалефій', score: '8:5', away: 'Перчатка', result: 'Перемога' },
+          { id: 'falefiy-8-8-perchatka', name: 'Фалефій 8:8 Перчатка', home: 'Фалефій', score: '8:8', away: 'Перчатка', result: 'Нічия' },
+          { id: 'falefiy-10-8-blank', name: 'Фалефій 10:8 Бланк', home: 'Фалефій', score: '10:8', away: 'Бланк', result: 'Перемога' },
+          { id: 'falefiy-14-2-shampiniony', name: 'Фалефій 14:2 Шампіньйони', home: 'Фалефій', score: '14:2', away: 'Шампіньйони', result: 'Перемога' },
+        ],
+      },
+      {
+        id: 'best-loanee',
+        number: '06',
+        title: 'Найкращий орендований гравець',
+        subtitle: 'Оберіть трійку найкращих запрошених виконавців.',
+        type: 'player',
+        icon: 'loanee',
+        nominees: [
+          { id: 'nazar-karpiuk', name: 'Назар Карпюк', club: 'ФК Перчатка', monogram: 'НК' },
+          { id: 'artem-lenko', name: 'Артем Ленько', club: 'ФК Перчатка', monogram: 'АЛ' },
+          { id: 'roman-krasavchyk', name: 'Роман Красавчик', club: 'ФК Тульський', monogram: 'РК' },
+          { id: 'tymofii-zakharchuk', name: 'Тимофій Захарчук', club: 'ФК Чемодан', monogram: 'ТЗ' },
+          { id: 'zakhar-onyshchuk', name: 'Захар Онищук', club: 'ФК Болонья', monogram: 'ЗО' },
+          { id: 'artem-bulakh', name: 'Артем Булах', club: '', monogram: 'АБ' },
+          { id: 'bohdan-55', name: 'Богдан 55', club: 'ФК 55', monogram: 'Б5' },
+        ],
+      },
+      {
+        id: 'golden-boy',
+        number: '07',
+        title: 'Falefiy Golden Boy',
+        tag: 'U-18',
+        subtitle: 'Номінація найкращому гравцю до 18 років.',
+        type: 'player',
+        icon: 'goldenBoy',
+        nominees: [
+          { id: 'zakhar-onyshchuk', name: 'Захар Онищук', monogram: 'ЗО' },
+          { id: 'yaroslav-danyliuk', name: 'Ярослав Данилюк', monogram: 'ЯД' },
+          { id: 'andrii-tsymbaliuk', name: 'Андрій Цимбалюк', monogram: 'АЦ' },
+          { id: 'tsyhan-shabanov', name: 'Циган Шабанов', monogram: 'ЦШ' },
+          { id: 'yaryk-bachynskyi', name: 'Ярик Бачинський', monogram: 'ЯБ' },
+        ],
+      },
+      {
+        id: 'most-loyal',
+        number: '08',
+        title: 'Найвідданіший гравець',
+        subtitle: 'Оберіть трійку гравців за вірність команді та характер.',
+        type: 'player',
+        icon: 'loyal',
+        nominees: [
+          { id: 'andrii-tsymbaliuk', name: 'Андрій Цимбалюк', monogram: 'АЦ' },
+          { id: 'artem-korpan', name: 'Артем Корпан', monogram: 'АК' },
+          { id: 'artem-vlasiuk', name: 'Артем Власюк', monogram: 'АВ' },
+          { id: 'ivan-viter', name: 'Іван Вітер', monogram: 'ІВ' },
+          { id: 'mark-bashchuk', name: 'Марк Бащук', monogram: 'МБ' },
+          { id: 'dmytro-korpan', name: 'Дмитро Корпан', monogram: 'ДК' },
+          { id: 'illia-turchyn', name: 'Ілля Турчин', monogram: 'ІТ' },
+        ],
+      },
+      {
+        id: 'sympathy',
+        number: '09',
+        title: 'Sympathy nomination',
+        subtitle: 'Номінація для найгарнішого, найхаризматичнішого та найприємнішого гравця — того, хто задає стиль, створює атмосферу і заряджає команду позитивом.',
+        type: 'player',
+        icon: 'sympathy',
+        nominees: [
+          { id: 'artem-korpan', name: 'Артем Корпан', monogram: 'АК' },
+          { id: 'artem-vlasiuk', name: 'Артем Власюк', monogram: 'АВ' },
+          { id: 'andrii-tsymbaliuk', name: 'Андрій Цимбалюк', monogram: 'АЦ' },
+          { id: 'ivan-viter', name: 'Іван Вітер', monogram: 'ІВ' },
+          { id: 'yaroslav-danyliuk', name: 'Ярослав Данилюк', monogram: 'ЯД' },
+          { id: 'illia-turchyn', name: 'Ілля Турчин', monogram: 'ІТ' },
+          { id: 'mark-bashchuk', name: 'Марк Бащук', monogram: 'МБ' },
+          { id: 'dmytro-korpan', name: 'Дмитро Корпан', monogram: 'ДК' },
+          { id: 'ivan-korchuk', name: 'Іван Корчук', monogram: 'ІК' },
+          { id: 'orest-lysovets', name: 'Орест Лисовець', monogram: 'ОЛ' },
+          { id: 'illia-zharkov', name: 'Ілля Жарков', monogram: 'ІЖ' },
+          { id: 'zakhar-onyshchuk', name: 'Захар Онищук', monogram: 'ЗО' },
+          { id: 'artem-bulakh', name: 'Артем Булах', monogram: 'АБ' },
+          { id: 'ivan-belik', name: 'Іван Белік', monogram: 'ІБ' },
+          { id: 'tsyhan-shabanov', name: 'Циган Шабанов', monogram: 'ЦШ' },
+        ],
+      },
+      {
+        id: 'injury-of-the-year',
+        number: '10',
+        title: 'Травма року',
+        subtitle: 'Найбільш пам’ятні ушкодження сезону. Оберіть трійку.',
+        type: 'injury',
+        accent: 'burgundy',
+        icon: 'injury',
+        nominees: [
+          { id: 'mouth-cut-braces', title: 'Поріз ротової порожнини брекетами', subtitle: 'Андрій Цимбалюк', name: 'Поріз ротової порожнини брекетами — Андрій Цимбалюк', monogram: 'АЦ' },
+          { id: 'sciatic-nerve-pinch', title: 'Защемлення сідничного нерву', subtitle: 'Марк Бащук', name: 'Защемлення сідничного нерву — Марк Бащук', monogram: 'МБ' },
+          { id: 'ear-hematoma-swelling', title: 'Гематома і набряк вуха', subtitle: 'Іван Вітер', name: 'Гематома і набряк вуха — Іван Вітер', monogram: 'ІВ' },
+          { id: 'partial-foot-ligament-tear', title: 'Частковий розрив зв’язки стопи', subtitle: 'Артем Власюк', name: 'Частковий розрив зв’язки стопи — Артем Власюк', monogram: 'АВ' },
+          { id: 'cervical-vertebra-fracture', title: 'Перелом шийного хребця', subtitle: 'Артем Корпан', name: 'Перелом шийного хребця — Артем Корпан', monogram: 'АК' },
+        ],
+      },
+    ];
+
+    const METALLIC_TONES = [
+      'bg-gold-500/15 border-gold-500/50 text-gold-300',
+      'bg-amber-700/20 border-amber-500/45 text-amber-200',
+      'bg-slate-400/15 border-slate-300/40 text-slate-100',
+      'bg-sky-950/55 border-sky-400/40 text-sky-200',
+      'bg-zinc-700/35 border-zinc-400/35 text-zinc-200',
+    ];
+
+    const DRAFT_PICKS_PREFIX = 'flay2026_draft_';
+
+    /* =========================================================================
+       4. DYNAMIC FIREBASE SDK LOADING & INITIALIZATION
+       ========================================================================= */
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+    let fbAuthApi = null;
+    let fbDbApi = null;
+    let sdkLoadFailed = false;
+    let offlinePreview = false;
+
+    async function initFirebase() {
+      try {
+        const [appMod, authMod, dbMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),
+        ]);
+        fbAuthApi = authMod;
+        fbDbApi = dbMod;
+
+        const app = appMod.initializeApp(DEFAULT_FIREBASE_CONFIG);
+        auth = authMod.getAuth(app);
+        db = dbMod.getFirestore(app);
+        googleProvider = new authMod.GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: 'select_account' });
+        return true;
+      } catch (err) {
+        console.error('Firebase SDK load/init failed:', err);
+        sdkLoadFailed = true;
+        showFirebaseWarning(
+          'Firebase SDK недоступний',
+          'Не вдалося завантажити бібліотеки Firebase у цьому середовищі. Перевірте інтернет-з’єднання або відкрийте сторінку в локальному режимі перегляду.',
+          true
+        );
+        return false;
+      }
+    }
+
+    /* =========================================================================
+       5. APPLICATION STATE
+       ========================================================================= */
+    let currentUser = null;
+    let activeCategoryId = CATEGORIES[0].id;
+    let adminCategoryId = CATEGORIES[0].id;
+    let activeAdminTab = 'results';
+    let userBallots = {};
+    let draftPicks = {};
+    let adminVotes = [];
+    let adminUnsub = null;
+    let voteSearchQuery = '';
+
+    /* =========================================================================
+       6. HELPERS
+       ========================================================================= */
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function hashString(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i += 1) {
+        hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+      }
+      return hash;
+    }
+
+    function getCategory(id) {
+      return CATEGORIES.find((c) => c.id === id) || null;
+    }
+
+    function getNominee(cat, id) {
+      if (!cat || !id) return null;
+      return cat.nominees.find((n) => n.id === id) || null;
+    }
+
+    function getNomineeDisplayName(cat, id) {
+      const n = getNominee(cat, id);
+      if (!n) return id || '—';
+      if (cat.type === 'injury') return `${n.title} — ${n.subtitle}`;
+      return n.club ? `${n.name} (${n.club})` : n.name;
+    }
+
+    function isAdminUser(user) {
+      if (!user || !user.email) return false;
+      return ADMIN_EMAILS.map((e) => e.toLowerCase().trim()).includes(user.email.toLowerCase().trim());
+    }
+
+    function renderMonogram(nominee, size = 'md', extraClass = '') {
+      if (!nominee) return '';
+      const toneClass = METALLIC_TONES[hashString(nominee.id || nominee.name) % METALLIC_TONES.length];
+      const sizes = {
+        xs: 'w-7 h-7 text-[10px]',
+        sm: 'w-9 h-9 text-xs',
+        md: 'w-11 h-11 text-xs',
+        lg: 'w-12 h-12 text-sm font-bold',
+      };
+      return `<div class="${sizes[size] || sizes.md} ${toneClass} ${extraClass} rounded-xl border font-bold tracking-wider flex items-center justify-center shrink-0 select-none">${escapeHtml(nominee.monogram)}</div>`;
+    }
+
+    function renderClubPill(club) {
+      if (!club) return '';
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-gold-500/12 border border-gold-500/35 text-gold-300 text-[10px] font-semibold tracking-wide">${escapeHtml(club)}</span>`;
+    }
+
+    function renderScoreBadge(nominee, size = 'md', extraClass = '') {
+      if (!nominee) return '';
+      const sizes = {
+        xs: 'px-2 py-1 text-[10px]',
+        sm: 'px-2.5 py-1 text-xs',
+        md: 'px-3 py-1.5 text-sm',
+        lg: 'px-3.5 py-2 text-base sm:text-lg',
+      };
+      return `<div class="${sizes[size] || sizes.md} ${extraClass} rounded-xl bg-obsidian border border-gold-500/35 text-gold-300 font-display font-bold tabular-nums tracking-tight shrink-0 select-none">${escapeHtml(nominee.score)}</div>`;
+    }
+
+    function renderResultPill(result) {
+      const isWin = result === 'Перемога';
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+        isWin
+          ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-300'
+          : 'bg-amber-500/10 border-amber-400/30 text-amber-200'
+      }">${escapeHtml(result)}</span>`;
+    }
+
+    function getRankMeta(index) {
+      if (index === 0) {
+        return {
+          rank: 1,
+          label: '1 місце',
+          pts: '3 б.',
+          ptsFull: '3 бали',
+          cardClass: 'rank-1-card',
+          slotClass: 'border-gold-500/55 bg-gold-500/10',
+          badgeClass: 'bg-gold-400 text-obsidian',
+          textClass: 'text-gold-300',
+        };
+      }
+      if (index === 1) {
+        return {
+          rank: 2,
+          label: '2 місце',
+          pts: '2 б.',
+          ptsFull: '2 бали',
+          cardClass: 'rank-2-card',
+          slotClass: 'border-silver/50 bg-silver/10',
+          badgeClass: 'bg-silver text-obsidian',
+          textClass: 'text-silver',
+        };
+      }
+      return {
+        rank: 3,
+        label: '3 місце',
+        pts: '1 б.',
+        ptsFull: '1 бал',
+        cardClass: 'rank-3-card',
+        slotClass: 'border-bronze/55 bg-bronze/10',
+        badgeClass: 'bg-bronze text-obsidian',
+        textClass: 'text-bronze',
+      };
+    }
+
+    function getDraft(catId) {
+      if (!draftPicks[catId]) {
+        try {
+          const raw = sessionStorage.getItem(DRAFT_PICKS_PREFIX + catId);
+          const parsed = raw ? JSON.parse(raw) : null;
+          draftPicks[catId] = Array.isArray(parsed) && parsed.length === 3 ? parsed : [null, null, null];
+        } catch (e) {
+          draftPicks[catId] = [null, null, null];
+        }
+      }
+      return draftPicks[catId];
+    }
+
+    function saveDraft(catId, picks) {
+      draftPicks[catId] = picks;
+      try {
+        sessionStorage.setItem(DRAFT_PICKS_PREFIX + catId, JSON.stringify(picks));
+      } catch (e) {}
+    }
+
+    function clearDraft(catId) {
+      draftPicks[catId] = [null, null, null];
+      try {
+        sessionStorage.removeItem(DRAFT_PICKS_PREFIX + catId);
+      } catch (e) {}
+    }
+
+    function formatDate(ts) {
+      if (!ts) return 'Щойно';
+      try {
+        const d = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+        if (Number.isNaN(d.getTime())) return 'Щойно';
+        return d.toLocaleString('uk-UA', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+      } catch (e) {
+        return 'Щойно';
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        info: 'border-borderSubtle bg-surfaceLight/95 text-ivory',
+        success: 'border-emerald-500/45 bg-emerald-950/95 text-emerald-200',
+        error: 'border-rose-500/45 bg-rose-950/95 text-rose-200',
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md fade-in ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3600);
+    }
+
+    function showFirebaseWarning(title, htmlText, allowOfflineBtn = false) {
+      const banner = document.getElementById('firebase-warning-banner');
+      document.getElementById('firebase-warning-title').textContent = title;
+      document.getElementById('firebase-warning-text').innerHTML = htmlText;
+      document.getElementById('enable-offline-btn').classList.toggle('hidden', !allowOfflineBtn);
+      banner.classList.remove('hidden');
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Скопійовано', 'success');
+      } catch (e) {
+        showToast('Не вдалося скопіювати текст', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updateModeIndicators() {
+      const footerPill = document.getElementById('footer-mode-pill');
+      const adminStatus = document.getElementById('admin-connection-status');
+      if (offlinePreview || sdkLoadFailed) {
+        footerPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Локальний перегляд</span>`;
+        if (adminStatus) adminStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Firebase SDK недоступний</span>`;
+      } else {
+        footerPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Firebase Live</span>`;
+        if (adminStatus) adminStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Firebase Live · ${escapeHtml(DEFAULT_FIREBASE_CONFIG.projectId)}</span>`;
+      }
+    }
+
+    /* =========================================================================
+       7. AUTHENTICATION (Google Sign-In + popup fallback to redirect)
+       ========================================================================= */
+    function renderHeaderAuth() {
+      const area = document.getElementById('header-auth-area');
+      if (currentUser && !currentUser.isAnonymous) {
+        const display = currentUser.displayName || currentUser.email || 'Користувач';
+        const initials = display
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0].toUpperCase())
+          .join('');
+        area.innerHTML = `
+          <div class="hidden sm:flex items-center gap-2 mr-1">
+            ${
+              currentUser.photoURL
+                ? `<img src="${escapeHtml(currentUser.photoURL)}" alt="" class="w-7 h-7 rounded-full border border-borderSubtle object-cover" onerror="this.style.display='none'" />`
+                : `<div class="w-7 h-7 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-[10px] font-bold flex items-center justify-center">${escapeHtml(initials || 'FL')}</div>`
+            }
+            <div class="flex flex-col items-end min-w-0 max-w-[165px]">
+              <span class="text-xs font-semibold text-ivory truncate w-full text-right">${escapeHtml(display)}</span>
+              <span class="text-[10px] text-slateMuted truncate w-full text-right">${escapeHtml(currentUser.email || '')}</span>
+            </div>
+          </div>
+          <button
+            id="header-logout-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition shrink-0"
+          >
+            Вийти
+          </button>
+        `;
+        document.getElementById('header-logout-btn').addEventListener('click', handleSignOut);
+      } else {
+        area.innerHTML = `
+          <button
+            id="header-login-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface hover:bg-surfaceLight border border-borderSubtle text-ivory transition shrink-0"
+          >
+            Увійти через Google
+          </button>
+        `;
+        document.getElementById('header-login-btn').addEventListener('click', handleGoogleSignIn);
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      if (!auth || !googleProvider || !fbAuthApi) {
+        showFirebaseWarning(
+          'Firebase Authentication недоступний',
+          'Перевірте підключення до мережі або відкрийте сайт на опублікованому хостингу.',
+          true
+        );
+        return null;
+      }
+
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+      try {
+        if (isMobile) {
+          showToast('Перенаправлення на сторінку входу Google...', 'info');
+          await fbAuthApi.signInWithRedirect(auth, googleProvider);
+          return null;
+        }
+        const res = await fbAuthApi.signInWithPopup(auth, googleProvider);
+        document.getElementById('firebase-warning-banner').classList.add('hidden');
+        showToast(`Ви увійшли як ${res.user.displayName || res.user.email}`, 'success');
+        return res.user;
+      } catch (err) {
+        console.error('Google Sign-In error:', err);
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-browser') {
+          showToast('Перенаправлення на сторінку входу Google...', 'info');
+          await fbAuthApi.signInWithRedirect(auth, googleProvider);
+          return null;
+        }
+        if (err.code === 'auth/unauthorized-domain') {
+          const host = escapeHtml(window.location.hostname || window.location.host);
+          showFirebaseWarning(
+            'Домен не авторизовано у Firebase',
+            `Додайте домен <code class="px-1.5 py-0.5 rounded bg-black/40 text-gold-300 font-mono">${host}</code> у <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>.`
+          );
+          showToast('Додайте цей домен у Firebase Authorized domains', 'error');
+          return null;
+        }
+        if (err.code === 'auth/popup-closed-by-user') {
+          showToast('Вхід скасовано', 'info');
+        } else {
+          showToast('Помилка входу через Google. Спробуйте ще раз.', 'error');
+        }
+        return null;
+      }
+    }
+
+    async function handleSignOut() {
+      try {
+        if (adminUnsub) {
+          adminUnsub();
+          adminUnsub = null;
+        }
+        if (auth && fbAuthApi) await fbAuthApi.signOut(auth);
+        userBallots = {};
+        showToast('Ви вийшли з акаунта', 'info');
+        navigate('#menu');
+      } catch (err) {
+        console.error('Sign out error:', err);
+      }
+    }
+
+    async function loadUserBallots(user) {
+      if (!user || user.isAnonymous || !db || !fbDbApi) {
+        userBallots = {};
+        return;
+      }
+      const map = {};
+      await Promise.all(
+        CATEGORIES.map(async (cat) => {
+          try {
+            const snap = await fbDbApi.getDoc(fbDbApi.doc(db, 'categories', cat.id, 'votes', user.uid));
+            if (snap.exists()) map[cat.id] = snap.data();
+          } catch (err) {
+            console.warn(`Ballot read failed for ${cat.id}:`, err.code || err.message);
+          }
+        })
+      );
+      userBallots = map;
+    }
+
+    /* =========================================================================
+       8. SPA HASH ROUTING (#menu, #vote/<categoryId>, #admin)
+       ========================================================================= */
+    function navigate(hash) {
+      if (window.location.hash === hash) {
+        renderRoute();
+      } else {
+        window.location.hash = hash;
+      }
+    }
+
+    function hideAllViews() {
+      document.getElementById('loading-view').classList.add('hidden');
+      document.getElementById('menu-view').classList.add('hidden');
+      document.getElementById('voting-view').classList.add('hidden');
+      document.getElementById('voted-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('sticky-vote-bar').classList.add('hidden');
+    }
+
+    function renderRoute() {
+      const raw = (window.location.hash || '#menu').replace(/^#/, '');
+      hideAllViews();
+      closeConfirmModal();
+
+      if (raw === 'admin') {
+        openAdminView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (raw.startsWith('vote/')) {
+        const catId = raw.slice(5).trim();
+        const cat = getCategory(catId);
+        if (!cat) {
+          navigate('#menu');
+          return;
+        }
+        if (activeCategoryId !== cat.id) {
+          voteSearchQuery = '';
+          const searchInput = document.getElementById('vote-search-input');
+          if (searchInput) searchInput.value = '';
+        }
+        activeCategoryId = cat.id;
+
+        if (userBallots[cat.id]) {
+          showVotedReceipt(cat, userBallots[cat.id]);
+        } else {
+          renderVotingView(cat);
+          document.getElementById('voting-view').classList.remove('hidden');
+          document.getElementById('sticky-vote-bar').classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (adminUnsub) {
+        adminUnsub();
+        adminUnsub = null;
+      }
+      renderMenuView();
+      document.getElementById('menu-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       9. VIEW 1: #menu
+       ========================================================================= */
+    function renderMenuView() {
+      const votedCount = CATEGORIES.filter((c) => Boolean(userBallots[c.id])).length;
+      const total = CATEGORIES.length;
+      const pct = total > 0 ? Math.round((votedCount / total) * 100) : 0;
+
+      document.getElementById('menu-progress-pill').textContent = `${votedCount} з ${total} номінацій проголосовано`;
+      document.getElementById('menu-progress-bar').style.width = `${pct}%`;
+
+      const statusText = document.getElementById('menu-status-text');
+      const quickBtn = document.getElementById('menu-quick-start-btn');
+      const firstUnvoted = CATEGORIES.find((c) => !userBallots[c.id]);
+
+      if (votedCount === total) {
+        statusText.textContent = 'Ви проголосували в усіх 10 номінаціях. Дякуємо за участь.';
+        quickBtn.querySelector('span').textContent = 'Переглянути бюлетені';
+        quickBtn.onclick = () => navigate(`#vote/${CATEGORIES[0].id}`);
+      } else {
+        statusText.textContent = votedCount > 0
+          ? `Залишилося номінацій для голосування: ${total - votedCount}.`
+          : 'Оберіть номінацію нижче, щоб віддати свій голос.';
+        quickBtn.querySelector('span').textContent = votedCount > 0 ? 'Продовжити голосування' : 'Перейти до голосування';
+        quickBtn.onclick = () => navigate(`#vote/${firstUnvoted ? firstUnvoted.id : CATEGORIES[0].id}`);
+      }
+
+      const grid = document.getElementById('menu-grid');
+      grid.innerHTML = '';
+
+      CATEGORIES.forEach((cat) => {
+        const isVoted = Boolean(userBallots[cat.id]);
+        const isInjury = cat.accent === 'burgundy';
+        const preview = cat.nominees.slice(0, 4);
+        const rest = Math.max(0, cat.nominees.length - preview.length);
+        const countLabel = cat.type === 'match'
+          ? `${cat.nominees.length} матчів`
+          : `${cat.nominees.length} номінантів`;
+
+        const previewHtml = cat.type === 'match'
+          ? preview.map((m) => `<span class="px-1.5 py-0.5 rounded-md bg-obsidian border border-gold-500/30 text-gold-300 text-[10px] font-bold tabular-nums">${escapeHtml(m.score)}</span>`).join('')
+          : preview.map((n) => renderMonogram(n, 'xs', 'ring-2 ring-surface rounded-full')).join('');
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `card-surface card-interactive w-full text-left rounded-3xl p-5 flex flex-col justify-between cursor-pointer ${
+          isInjury ? 'md:col-span-2 lg:col-span-3 burgundy-card-accent min-h-[195px]' : 'min-h-[235px]'
+        } ${isVoted ? 'border-emerald-500/40' : ''}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold tracking-widest px-2 py-0.5 rounded-lg tabular-nums ${
+                  isInjury
+                    ? 'bg-rose-500/15 border border-rose-500/35 text-rose-300'
+                    : 'gold-text bg-gold-500/10 border border-gold-500/30'
+                }">
+                  ${escapeHtml(cat.number)}
+                </span>
+                <span class="${isInjury ? 'text-rose-400' : 'text-gold-400'}">${SVG_ICONS[cat.icon] || ''}</span>
+                ${
+                  cat.tag
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gold-500/15 border border-gold-500/40 text-gold-300">${escapeHtml(cat.tag)}</span>`
+                    : ''
+                }
+              </div>
+              ${
+                isVoted
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-semibold">${SVG_ICONS.check}<span>Проголосовано</span></span>`
+                  : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-500/10 border border-gold-500/35 text-gold-300 text-[10px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span><span>Відкрито</span></span>`
+              }
+            </div>
+
+            <h2 class="font-display text-base sm:text-lg text-ivory font-bold mb-2 leading-snug">
+              ${escapeHtml(cat.title)}
+            </h2>
+            <p class="text-xs text-slateMuted mb-5 leading-relaxed max-w-2xl">
+              ${escapeHtml(cat.subtitle)}
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div class="flex items-center ${cat.type === 'match' ? 'gap-1 flex-wrap' : '-space-x-2'}">
+                ${previewHtml}
+                ${
+                  rest > 0
+                    ? `<span class="px-1.5 py-0.5 rounded-md bg-surfaceLight border border-borderSubtle text-[10px] font-bold text-ivory tabular-nums">+${rest}</span>`
+                    : ''
+                }
+              </div>
+              <span class="text-[11px] text-slateMuted font-medium shrink-0 tabular-nums">${countLabel}</span>
+            </div>
+
+            <div class="${
+              isVoted
+                ? 'w-full py-2.5 rounded-xl text-xs font-semibold text-center bg-emerald-500/15 border border-emerald-400/35 text-emerald-300'
+                : 'btn-gold w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5'
+            }">
+              <span>${isVoted ? 'Мій бюлетень' : 'Голосувати'}</span>
+              ${isVoted ? '' : SVG_ICONS.arrowRight}
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => navigate(`#vote/${cat.id}`));
+        grid.appendChild(card);
+      });
+    }
+
+    function populateCategorySelect(selectEl, currentCatId) {
+      selectEl.innerHTML = CATEGORIES.map((cat) => {
+        const votedMark = userBallots[cat.id] ? ' (проголосовано)' : '';
+        return `<option value="${cat.id}" ${cat.id === currentCatId ? 'selected' : ''}>${escapeHtml(cat.number)} · ${escapeHtml(cat.title)}${votedMark}</option>`;
+      }).join('');
+    }
+
+    /* =========================================================================
+       10. VIEW 2: #vote/<categoryId>
+       ========================================================================= */
+    function renderVotingView(cat) {
+      populateCategorySelect(document.getElementById('vote-category-select'), cat.id);
+
+      document.getElementById('vote-cat-badge').innerHTML = `${SVG_ICONS[cat.icon] || ''}<span>Номінація ${escapeHtml(cat.number)}</span>`;
+      const tagEl = document.getElementById('vote-cat-tag');
+      if (cat.tag) {
+        tagEl.textContent = cat.tag;
+        tagEl.classList.remove('hidden');
+      } else {
+        tagEl.classList.add('hidden');
+      }
+
+      document.getElementById('vote-cat-title').textContent = cat.title;
+      document.getElementById('vote-cat-desc').textContent = cat.subtitle;
+      document.getElementById('vote-grid-heading').textContent =
+        cat.type === 'match'
+          ? `Матчі сезону (${cat.nominees.length})`
+          : `Номінанти (${cat.nominees.length})`;
+
+      document.getElementById('vote-search-wrap').classList.toggle('hidden', cat.nominees.length < 10);
+
+      renderNomineesGrid(cat);
+      renderStickyDock(cat);
+    }
+
+    function renderNomineesGrid(cat) {
+      const picks = getDraft(cat.id);
+      const grid = document.getElementById('nominees-grid');
+      grid.innerHTML = '';
+
+      const q = cat.nominees.length >= 10 ? voteSearchQuery.trim().toLowerCase() : '';
+      const filtered = cat.nominees
+        .map((nominee, idx) => ({ nominee, idx }))
+        .filter(({ nominee }) => {
+          if (!q) return true;
+          return [nominee.name, nominee.title, nominee.subtitle, nominee.club, nominee.home, nominee.away]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+            .includes(q);
+        });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-slateMuted rounded-2xl border border-dashed border-borderSubtle">За запитом «${escapeHtml(voteSearchQuery.trim())}» номінантів не знайдено.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ nominee, idx }) => {
+        const rankIdx = picks.indexOf(nominee.id);
+        const isSelected = rankIdx !== -1;
+        const meta = isSelected ? getRankMeta(rankIdx) : null;
+        const numLabel = String(idx + 1).padStart(2, '0');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `nominee-btn w-full text-left rounded-2xl p-4 relative cursor-pointer ${
+          isSelected ? meta.cardClass : ''
+        }`;
+
+        if (cat.type === 'match') {
+          btn.innerHTML = `
+            <div class="flex items-start justify-between gap-2 mb-3">
+              ${renderScoreBadge(nominee, 'lg')}
+              <div class="flex items-center gap-2">
+                ${renderResultPill(nominee.result)}
+                ${
+                  isSelected
+                    ? `<span class="w-6 h-6 rounded-lg text-xs font-extrabold flex items-center justify-center shadow ${meta.badgeClass}">${meta.rank}</span>`
+                    : `<span class="text-[11px] font-semibold text-slateMuted tabular-nums">${numLabel}</span>`
+                }
+              </div>
+            </div>
+            <div class="font-semibold text-sm sm:text-base text-ivory leading-snug mb-1">
+              ${escapeHtml(nominee.home)} <span class="text-slateMuted font-normal">vs</span> ${escapeHtml(nominee.away)}
+            </div>
+            <div class="text-xs ${isSelected ? meta.textClass + ' font-medium' : 'text-slateMuted'}">
+              ${isSelected ? `${meta.label} (${meta.ptsFull})` : 'Натисніть, щоб обрати'}
+            </div>
+          `;
+        } else if (cat.type === 'injury') {
+          btn.className += ' flex items-start gap-3.5 burgundy-card-accent';
+          btn.innerHTML = `
+            ${
+              isSelected
+                ? `<span class="absolute top-3 right-3 w-6 h-6 rounded-lg text-xs font-extrabold flex items-center justify-center shadow ${meta.badgeClass}">${meta.rank}</span>`
+                : `<span class="absolute top-3 right-3 text-[11px] font-semibold text-slateMuted tabular-nums">${numLabel}</span>`
+            }
+            ${renderMonogram(nominee, 'lg', 'border-rose-500/35')}
+            <div class="min-w-0 flex-1 pr-8">
+              <div class="font-semibold text-sm sm:text-base text-ivory leading-snug">${escapeHtml(nominee.title)}</div>
+              <div class="mt-1.5">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-rose-500/12 border border-rose-500/30 text-rose-200 text-[10px] font-semibold tracking-wide">${escapeHtml(nominee.subtitle)}</span>
+              </div>
+              <div class="text-xs mt-1.5 ${isSelected ? meta.textClass + ' font-medium' : 'text-slateMuted'}">
+                ${isSelected ? `${meta.label} (${meta.ptsFull})` : 'Натисніть, щоб обрати'}
+              </div>
+            </div>
+          `;
+        } else {
+          btn.className += ' flex items-center gap-3.5';
+          btn.innerHTML = `
+            ${
+              isSelected
+                ? `<span class="absolute top-3 right-3 w-6 h-6 rounded-lg text-xs font-extrabold flex items-center justify-center shadow ${meta.badgeClass}">${meta.rank}</span>`
+                : `<span class="absolute top-3 right-3 text-[11px] font-semibold text-slateMuted tabular-nums">${numLabel}</span>`
+            }
+            ${renderMonogram(nominee, 'lg')}
+            <div class="min-w-0 flex-1 pr-8">
+              <div class="font-semibold text-sm sm:text-base text-ivory leading-snug">${escapeHtml(nominee.name)}</div>
+              ${nominee.club ? `<div class="mt-1">${renderClubPill(nominee.club)}</div>` : ''}
+              <div class="text-xs mt-1.5 ${isSelected ? meta.textClass + ' font-medium' : 'text-slateMuted'}">
+                ${isSelected ? `${meta.label} (${meta.ptsFull})` : 'Натисніть, щоб обрати'}
+              </div>
+            </div>
+          `;
+        }
+
+        btn.addEventListener('click', () => toggleNominee(cat, nominee.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleNominee(cat, nomineeId) {
+      const picks = [...getDraft(cat.id)];
+      const existingIdx = picks.indexOf(nomineeId);
+
+      if (existingIdx !== -1) {
+        picks[existingIdx] = null;
+      } else {
+        const emptyIdx = picks.indexOf(null);
+        if (emptyIdx === -1) {
+          showToast('Вже обрано 3 позиції. Приберіть одну, щоб змінити вибір.', 'info');
+          return;
+        }
+        picks[emptyIdx] = nomineeId;
+      }
+
+      saveDraft(cat.id, picks);
+      renderNomineesGrid(cat);
+      renderStickyDock(cat);
+    }
+
+    function renderStickyDock(cat) {
+      const picks = getDraft(cat.id);
+      const count = picks.filter(Boolean).length;
+      const remaining = 3 - count;
+
+      document.getElementById('vote-progress-text').textContent = `Обрано: ${count} / 3`;
+      document.getElementById('sticky-clear-btn').classList.toggle('hidden', count === 0);
+
+      const slots = document.getElementById('dock-slots');
+      slots.innerHTML = '';
+
+      picks.forEach((nomineeId, idx) => {
+        const meta = getRankMeta(idx);
+        const nominee = nomineeId ? getNominee(cat, nomineeId) : null;
+        const slot = document.createElement('div');
+        slot.className = `rounded-xl px-2.5 py-2 border flex items-center justify-between gap-1.5 min-w-0 ${
+          nominee ? meta.slotClass : 'border-dashed border-borderSubtle bg-surface/50'
+        }`;
+
+        if (nominee) {
+          const shortText = cat.type === 'match'
+            ? `${nominee.score} ${nominee.away}`
+            : cat.type === 'injury'
+              ? nominee.title
+              : nominee.name;
+          slot.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] font-bold uppercase tracking-wider ${meta.textClass}">${meta.rank} · ${meta.pts}</div>
+              <div class="text-[11px] font-semibold text-ivory truncate">${escapeHtml(shortText)}</div>
+              ${nominee.club ? `<div class="text-[9px] text-gold-300 truncate">${escapeHtml(nominee.club)}</div>` : ''}
+              ${nominee.subtitle ? `<div class="text-[9px] text-rose-300 truncate">${escapeHtml(nominee.subtitle)}</div>` : ''}
+            </div>
+            <button type="button" aria-label="Прибрати ${meta.label}" class="w-5 h-5 rounded-md bg-white/10 hover:bg-rose-500/30 text-ivory hover:text-rose-200 flex items-center justify-center shrink-0 transition">
+              ${SVG_ICONS.close}
+            </button>
+          `;
+          slot.querySelector('button').addEventListener('click', () => {
+            const next = [...picks];
+            next[idx] = null;
+            saveDraft(cat.id, next);
+            renderNomineesGrid(cat);
+            renderStickyDock(cat);
+          });
+        } else {
+          slot.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-slateMuted">${meta.rank} · ${meta.pts}</div>
+              <div class="text-[11px] text-slateMuted/60 truncate">Вільно</div>
+            </div>
+          `;
+        }
+        slots.appendChild(slot);
+      });
+
+      const submitBtn = document.getElementById('sticky-submit-btn');
+      const hint = document.getElementById('sticky-hint');
+      submitBtn.disabled = count !== 3;
+      hint.textContent = count === 3 ? 'Готово до відправки' : `Оберіть ще ${remaining}`;
+    }
+
+    function openConfirmModal() {
+      const cat = getCategory(activeCategoryId);
+      if (!cat) return;
+      const picks = getDraft(cat.id);
+      if (picks.includes(null)) return;
+
+      document.getElementById('confirm-modal-category').textContent = `${cat.number} · ${cat.title}`;
+      document.getElementById('confirm-modal-list').innerHTML = picks
+        .map((id, idx) => {
+          const meta = getRankMeta(idx);
+          const nominee = getNominee(cat, id);
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${meta.slotClass}">
+              <div class="flex items-center gap-3 min-w-0">
+                ${cat.type === 'match' ? renderScoreBadge(nominee, 'sm') : renderMonogram(nominee, 'sm')}
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold uppercase tracking-wider ${meta.textClass}">${meta.label}</div>
+                  <div class="text-sm font-semibold text-ivory leading-snug">${escapeHtml(cat.type === 'injury' ? nominee?.title : (nominee?.name || id))}</div>
+                  ${nominee?.club ? `<div class="mt-0.5">${renderClubPill(nominee.club)}</div>` : ''}
+                  ${nominee?.subtitle ? `<div class="text-[11px] text-rose-300 mt-0.5">${escapeHtml(nominee.subtitle)}</div>` : ''}
+                </div>
+              </div>
+              <span class="text-xs font-semibold ${meta.textClass} shrink-0">${meta.ptsFull}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      const note = document.getElementById('confirm-modal-auth-note');
+      if (offlinePreview || sdkLoadFailed) {
+        note.textContent = 'Локальний режим перегляду: Firebase SDK недоступний, тому голос не буде збережено на сервері.';
+      } else if (!currentUser || currentUser.isAnonymous) {
+        note.textContent = 'Щоб зафіксувати голос, після натискання «Підтвердити голос» вам буде запропоновано увійти через Google. Ваш вибір збережеться.';
+      } else {
+        note.textContent = 'Після відправки бюлетень у цій номінації буде зафіксовано. Змінити або повторно надіслати голос неможливо.';
+      }
+
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    async function handleConfirmedSubmit() {
+      const cat = getCategory(activeCategoryId);
+      if (!cat) return;
+      const picks = getDraft(cat.id);
+      if (picks.includes(null)) return;
+
+      if (offlinePreview || sdkLoadFailed || !db || !fbDbApi) {
+        closeConfirmModal();
+        showToast('У локальному режимі голоси не відправляються на сервер', 'error');
+        return;
+      }
+
+      const submitBtn = document.getElementById('confirm-modal-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Відправка...';
+
+      try {
+        let user = currentUser;
+        if (!user || user.isAnonymous) {
+          saveDraft(cat.id, picks);
+          closeConfirmModal();
+          user = await handleGoogleSignIn();
+          if (!user) return;
+        }
+
+        const voteRef = fbDbApi.doc(db, 'categories', cat.id, 'votes', user.uid);
+        const existing = await fbDbApi.getDoc(voteRef);
+        if (existing.exists()) {
+          userBallots[cat.id] = existing.data();
+          clearDraft(cat.id);
+          closeConfirmModal();
+          showToast('Ви вже проголосували у цій номінації', 'info');
+          showVotedReceipt(cat, existing.data());
+          return;
+        }
+
+        const nowIso = new Date().toISOString();
+        const payload = {
+          voterUid: user.uid,
+          voterName: user.displayName || 'Учасник',
+          voterEmail: user.email || '',
+          categoryId: cat.id,
+          categoryTitle: cat.title,
+          top1: picks[0],
+          top1Name: getNomineeDisplayName(cat, picks[0]),
+          top2: picks[1],
+          top2Name: getNomineeDisplayName(cat, picks[1]),
+          top3: picks[2],
+          top3Name: getNomineeDisplayName(cat, picks[2]),
+          createdAt: fbDbApi.serverTimestamp(),
+        };
+
+        await fbDbApi.setDoc(voteRef, payload);
+        const savedReceipt = { ...payload, createdAt: nowIso };
+        userBallots[cat.id] = savedReceipt;
+        clearDraft(cat.id);
+        closeConfirmModal();
+        showToast('Ваш голос зараховано', 'success');
+        showVotedReceipt(cat, savedReceipt);
+      } catch (err) {
+        console.error('Submit vote error:', err);
+        showToast(
+          err.code === 'permission-denied'
+            ? 'Доступ заборонено правилами Firestore або голос вже існує'
+            : 'Не вдалося зберегти голос. Спробуйте ще раз.',
+          'error'
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Підтвердити голос';
+      }
+    }
+
+    function showVotedReceipt(cat, ballot) {
+      document.getElementById('voting-view').classList.add('hidden');
+      document.getElementById('sticky-vote-bar').classList.add('hidden');
+      document.getElementById('voted-view').classList.remove('hidden');
+
+      populateCategorySelect(document.getElementById('voted-category-select'), cat.id);
+      document.getElementById('voted-subtitle').textContent =
+        `Дякуємо! Ваш голос у номінації «${cat.title}» зафіксовано.`;
+      document.getElementById('voted-cat-label').textContent = `${cat.number} · ${cat.title}`;
+      document.getElementById('voted-voter-label').textContent = ballot.voterName || ballot.voterEmail || '';
+      document.getElementById('voted-timestamp').textContent = formatDate(ballot.createdAt);
+
+      const picks = [ballot.top1, ballot.top2, ballot.top3];
+      document.getElementById('voted-summary-list').innerHTML = picks
+        .map((id, idx) => {
+          const meta = getRankMeta(idx);
+          const nominee = getNominee(cat, id);
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${meta.slotClass}">
+              <div class="flex items-center gap-3 min-w-0">
+                ${cat.type === 'match' ? renderScoreBadge(nominee, 'sm') : renderMonogram(nominee, 'sm')}
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold uppercase tracking-wider ${meta.textClass}">${meta.label}</div>
+                  <div class="text-sm font-semibold text-ivory leading-snug">${escapeHtml(cat.type === 'injury' ? (nominee?.title || id) : (nominee?.name || id))}</div>
+                  ${nominee?.club ? `<div class="mt-0.5">${renderClubPill(nominee.club)}</div>` : ''}
+                  ${nominee?.subtitle ? `<div class="text-[11px] text-rose-300 mt-0.5">${escapeHtml(nominee.subtitle)}</div>` : ''}
+                </div>
+              </div>
+              <span class="text-xs font-semibold ${meta.textClass} shrink-0">${meta.ptsFull}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      const nextUnvoted = CATEGORIES.find((c) => c.id !== cat.id && !userBallots[c.id]);
+      const nextBtn = document.getElementById('voted-next-btn');
+      if (nextUnvoted) {
+        nextBtn.classList.remove('hidden');
+        nextBtn.querySelector('span').textContent = `Наступна номінація: ${nextUnvoted.title}`;
+        nextBtn.onclick = () => navigate(`#vote/${nextUnvoted.id}`);
+      } else {
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    /* =========================================================================
+       11. VIEW 3: #admin — ORGANIZER PANEL (2 TABS)
+       ========================================================================= */
+    function openAdminView() {
+      document.getElementById('admin-view').classList.remove('hidden');
+      const denied = document.getElementById('admin-denied-card');
+      const content = document.getElementById('admin-content');
+      const refreshBtn = document.getElementById('admin-refresh-btn');
+      const switchBtn = document.getElementById('admin-switch-btn');
+
+      denied.classList.add('hidden');
+      content.classList.add('hidden');
+      refreshBtn.classList.add('hidden');
+      switchBtn.classList.add('hidden');
+
+      if (!isAdminUser(currentUser)) {
+        document.getElementById('admin-denied-reason').textContent = !currentUser
+          ? 'Перегляд результатів доступний виключно організатору. Увійдіть через Google-акаунт korpandima9@gmail.com.'
+          : `Акаунт ${currentUser.email || ''} не має прав організатора для перегляду результатів.`;
+        if (currentUser) switchBtn.classList.remove('hidden');
+        denied.classList.remove('hidden');
+        return;
+      }
+
+      content.classList.remove('hidden');
+      refreshBtn.classList.remove('hidden');
+      updateModeIndicators();
+      populateAdminCategorySelect();
+      switchAdminTab(activeAdminTab);
+      subscribeAdminVotes();
+      loadAdminOverviewStats();
+    }
+
+    function populateAdminCategorySelect() {
+      const sel = document.getElementById('admin-category-select');
+      sel.innerHTML = CATEGORIES.map(
+        (cat) => `<option value="${cat.id}" ${cat.id === adminCategoryId ? 'selected' : ''}>${escapeHtml(cat.number)} · ${escapeHtml(cat.title)}</option>`
+      ).join('');
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      document.getElementById('admin-tab-results').classList.toggle('hidden', tab !== 'results');
+      document.getElementById('admin-tab-ballots').classList.toggle('hidden', tab !== 'ballots');
+
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-admin-tab') === tab;
+        btn.className = active
+          ? 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-gold-500/20 text-gold-300 border border-gold-500/40'
+          : 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slateMuted hover:text-ivory border border-transparent';
+      });
+    }
+
+    function computeLeaderFromVotes(cat, votesList) {
+      if (!votesList.length) return null;
+      const map = new Map();
+      cat.nominees.forEach((n) => map.set(n.id, { name: n.name, points: 0, first: 0 }));
+      votesList.forEach((v) => {
+        if (map.has(v.top1)) { map.get(v.top1).points += 3; map.get(v.top1).first += 1; }
+        if (map.has(v.top2)) { map.get(v.top2).points += 2; }
+        if (map.has(v.top3)) { map.get(v.top3).points += 1; }
+      });
+      const sorted = Array.from(map.values()).sort((a, b) => (b.points - a.points) || (b.first - a.first));
+      return sorted[0]?.points > 0 ? sorted[0] : null;
+    }
+
+    async function loadAdminOverviewStats() {
+      const stats = {};
+      const voters = new Set();
+
+      if (db && fbDbApi && isAdminUser(currentUser)) {
+        await Promise.all(
+          CATEGORIES.map(async (cat) => {
+            try {
+              const snap = await fbDbApi.getDocs(fbDbApi.collection(db, 'categories', cat.id, 'votes'));
+              const list = [];
+              snap.forEach((d) => {
+                list.push(d.data());
+                voters.add(d.id);
+              });
+              stats[cat.id] = { count: list.length, leader: computeLeaderFromVotes(cat, list) };
+            } catch (err) {
+              stats[cat.id] = { count: 0, leader: null };
+            }
+          })
+        );
+      }
+
+      document.getElementById('admin-kpi-unique').textContent = voters.size;
+      document.getElementById('admin-overview-unique').textContent = `Унікальних виборців: ${voters.size}`;
+
+      document.getElementById('admin-overview-grid').innerHTML = CATEGORIES.map((cat) => {
+        const active = cat.id === adminCategoryId;
+        const isInjury = cat.accent === 'burgundy';
+        const s = stats[cat.id] || { count: 0, leader: null };
+        return `
+          <button
+            type="button"
+            data-overview-cat="${cat.id}"
+            class="text-left rounded-xl p-3 border transition ${isInjury ? 'md:col-span-2 lg:col-span-3' : ''} ${
+              active
+                ? 'bg-gold-500/15 border-gold-500/55 shadow'
+                : isInjury
+                  ? 'bg-rose-950/20 border-rose-500/30 hover:border-rose-400/60'
+                  : 'bg-obsidian/90 border-borderSubtle hover:border-gold-500/40'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider tabular-nums ${isInjury ? 'text-rose-300' : 'text-gold-300'}">${escapeHtml(cat.number)}</span>
+              <span class="text-[10px] font-semibold text-ivory tabular-nums">${s.count} гол.</span>
+            </div>
+            <div class="text-xs font-semibold text-ivory truncate mb-1">${escapeHtml(cat.title)}</div>
+            <div class="text-[10px] text-slateMuted truncate">
+              ${s.leader ? `Лідер: ${escapeHtml(s.leader.name)} (${s.leader.points} б.)` : 'Голосів поки немає'}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-overview-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          adminCategoryId = btn.getAttribute('data-overview-cat');
+          document.getElementById('admin-category-select').value = adminCategoryId;
+          loadAdminOverviewStats();
+          subscribeAdminVotes();
+        });
+      });
+    }
+
+    function subscribeAdminVotes() {
+      const cat = getCategory(adminCategoryId) || CATEGORIES[0];
+      document.getElementById('admin-heading').textContent = `${cat.number} · ${cat.title}`;
+
+      if (!db || !fbDbApi) {
+        adminVotes = [];
+        renderAdminResults(cat);
+        renderAdminBallots(cat);
+        return;
+      }
+
+      if (adminUnsub) adminUnsub();
+      adminUnsub = fbDbApi.onSnapshot(
+        fbDbApi.collection(db, 'categories', cat.id, 'votes'),
+        (snap) => {
+          adminVotes = [];
+          snap.forEach((docSnap) => adminVotes.push({ id: docSnap.id, ...docSnap.data() }));
+          adminVotes.sort((a, b) => {
+            const ta = a.createdAt?.seconds || (a.createdAt ? Date.parse(a.createdAt) / 1000 : 0);
+            const tb = b.createdAt?.seconds || (b.createdAt ? Date.parse(b.createdAt) / 1000 : 0);
+            return tb - ta;
+          });
+          renderAdminResults(cat);
+          renderAdminBallots(cat);
+        },
+        (err) => {
+          console.error('Admin snapshot error:', err);
+          document.getElementById('admin-content').classList.add('hidden');
+          document.getElementById('admin-refresh-btn').classList.add('hidden');
+          document.getElementById('admin-denied-card').classList.remove('hidden');
+          document.getElementById('admin-denied-reason').textContent =
+            'Не вдалося завантажити голоси. Переконайтеся, що правила безпеки Firestore опубліковані.';
+        }
+      );
+    }
+
+    function computeStandings(cat) {
+      const map = new Map();
+      cat.nominees.forEach((n) => {
+        map.set(n.id, { ...n, points: 0, first: 0, second: 0, third: 0 });
+      });
+
+      adminVotes.forEach((v) => {
+        if (map.has(v.top1)) {
+          const item = map.get(v.top1);
+          item.points += 3;
+          item.first += 1;
+        }
+        if (map.has(v.top2)) {
+          const item = map.get(v.top2);
+          item.points += 2;
+          item.second += 1;
+        }
+        if (map.has(v.top3)) {
+          const item = map.get(v.top3);
+          item.points += 1;
+          item.third += 1;
+        }
+      });
+
+      return Array.from(map.values()).sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        if (b.first !== a.first) return b.first - a.first;
+        if (b.second !== a.second) return b.second - a.second;
+        return a.name.localeCompare(b.name, 'uk');
+      });
+    }
+
+    function renderAdminResults(cat) {
+      const standings = computeStandings(cat);
+      const totalPoints = standings.reduce((sum, s) => sum + s.points, 0);
+      const maxPossiblePoints = adminVotes.length * 6;
+      const maxBarPoints = Math.max(1, ...standings.map((s) => s.points));
+
+      document.getElementById('admin-kpi-votes').textContent = adminVotes.length;
+      document.getElementById('admin-kpi-points').textContent = totalPoints;
+      document.getElementById('admin-kpi-max-points').textContent = maxPossiblePoints;
+
+      const podiumOrder = [
+        { item: standings[1], place: 2, cls: 'md:order-1 border-silver/45 bg-silver/5 md:min-h-[175px]', badge: 'bg-silver text-obsidian', text: 'text-silver' },
+        { item: standings[0], place: 1, cls: 'md:order-2 border-gold-500/60 bg-gold-500/10 md:min-h-[210px]', badge: 'bg-gold-400 text-obsidian', text: 'text-gold-300' },
+        { item: standings[2], place: 3, cls: 'md:order-3 border-bronze/45 bg-bronze/5 md:min-h-[160px]', badge: 'bg-bronze text-obsidian', text: 'text-bronze' },
+      ];
+
+      document.getElementById('admin-podium').innerHTML = adminVotes.length === 0
+        ? `<div class="col-span-full py-8 text-center text-xs text-slateMuted">Голосів поки немає.</div>`
+        : podiumOrder.map((p) => {
+            if (!p.item) {
+              return `<div class="rounded-2xl p-4 border border-dashed border-borderSubtle text-center text-xs text-slateMuted ${p.cls}">Немає даних</div>`;
+            }
+            return `
+              <div class="rounded-2xl p-4 border flex flex-col justify-between items-center text-center ${p.cls}">
+                <span class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center mb-3 ${p.badge}">${p.place}</span>
+                ${cat.type === 'match' ? renderScoreBadge(p.item, 'md', 'mb-2') : renderMonogram(p.item, 'md', 'mb-2')}
+                <div class="font-semibold text-sm text-ivory leading-snug mb-1">${escapeHtml(cat.type === 'injury' ? p.item.title : p.item.name)}</div>
+                ${p.item.subtitle ? `<div class="text-[11px] text-rose-300 mb-2">${escapeHtml(p.item.subtitle)}</div>` : ''}
+                ${p.item.club ? `<div class="mb-2">${renderClubPill(p.item.club)}</div>` : ''}
+                <div class="font-display text-lg font-bold ${p.text} tabular-nums">${p.item.points} б.</div>
+                <div class="text-[11px] text-slateMuted mt-0.5 tabular-nums">1-ші: ${p.item.first} · 2-гі: ${p.item.second} · 3-ті: ${p.item.third}</div>
+              </div>
+            `;
+          }).join('');
+
+      document.getElementById('admin-leaderboard-body').innerHTML = standings
+        .map((row, idx) => {
+          const barPct = (row.points / maxBarPoints) * 100;
+          const sharePct = totalPoints > 0 ? ((row.points / totalPoints) * 100).toFixed(1) : '0.0';
+          const rankColor = idx === 0 ? 'text-gold-300' : idx === 1 ? 'text-silver' : idx === 2 ? 'text-bronze' : 'text-slateMuted';
+          return `
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="py-3 pr-3 font-bold text-xs tabular-nums ${rankColor}">${idx + 1}</td>
+              <td class="py-3 pr-3">
+                <div class="flex items-center gap-3">
+                  ${cat.type === 'match' ? renderScoreBadge(row, 'sm') : renderMonogram(row, 'sm')}
+                  <div class="min-w-0">
+                    <div class="font-semibold text-ivory truncate">${escapeHtml(cat.type === 'injury' ? row.title : row.name)}</div>
+                    ${row.subtitle ? `<div class="text-[11px] text-rose-300 mt-0.5">${escapeHtml(row.subtitle)}</div>` : ''}
+                    ${row.club ? `<div class="mt-0.5">${renderClubPill(row.club)}</div>` : ''}
+                    ${cat.type === 'match' ? `<div class="mt-0.5">${renderResultPill(row.result)}</div>` : ''}
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-bold text-gold-300 tabular-nums w-8">${row.points}</span>
+                  <div class="flex-1 h-2 rounded-full bg-white/[0.08] overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-300 transition-all duration-500" style="width:${barPct}%"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-2 text-center font-semibold text-gold-300 tabular-nums">${row.first}</td>
+              <td class="py-3 px-2 text-center font-semibold text-silver tabular-nums">${row.second}</td>
+              <td class="py-3 px-2 text-center font-semibold text-bronze tabular-nums">${row.third}</td>
+              <td class="py-3 pl-2 text-right font-medium text-ivory tabular-nums">${sharePct}%</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function renderAdminBallots(cat) {
+      const q = document.getElementById('admin-search-input').value.trim().toLowerCase();
+      const filtered = adminVotes.filter((v) => {
+        if (!q) return true;
+        return [
+          v.voterName,
+          v.voterEmail,
+          v.top1Name || getNomineeDisplayName(cat, v.top1),
+          v.top2Name || getNomineeDisplayName(cat, v.top2),
+          v.top3Name || getNomineeDisplayName(cat, v.top3),
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
+      });
+
+      const body = document.getElementById('admin-ballots-body');
+      if (filtered.length === 0) {
+        body.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slateMuted text-xs">${
+          adminVotes.length === 0 ? 'Голосів поки немає.' : 'За вашим запитом нічого не знайдено.'
+        }</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filtered
+        .map((v) => `
+          <tr class="hover:bg-white/[0.02] transition">
+            <td class="py-3 pr-3">
+              <div class="font-medium text-ivory">${escapeHtml(v.voterName || 'Учасник')}</div>
+              <div class="text-[11px] text-slateMuted">${escapeHtml(v.voterEmail || v.voterUid)}</div>
+            </td>
+            <td class="py-3 px-2 text-slateMuted whitespace-nowrap tabular-nums">${escapeHtml(formatDate(v.createdAt))}</td>
+            <td class="py-3 px-2 text-gold-300 font-medium">${escapeHtml(v.top1Name || getNomineeDisplayName(cat, v.top1))}</td>
+            <td class="py-3 px-2 text-silver font-medium">${escapeHtml(v.top2Name || getNomineeDisplayName(cat, v.top2))}</td>
+            <td class="py-3 pl-2 text-bronze font-medium">${escapeHtml(v.top3Name || getNomineeDisplayName(cat, v.top3))}</td>
+          </tr>
+        `)
+        .join('');
+    }
+
+    function exportAdminCsv() {
+      const cat = getCategory(adminCategoryId) || CATEGORIES[0];
+      const headers = ['Номінація', 'Виборець', 'Email', 'Дата і час', '1 місце (3 бали)', '2 місце (2 бали)', '3 місце (1 бал)'];
+      const rows = adminVotes.map((v) => [
+        cat.title,
+        v.voterName || '',
+        v.voterEmail || '',
+        formatDate(v.createdAt),
+        v.top1Name || getNomineeDisplayName(cat, v.top1),
+        v.top2Name || getNomineeDisplayName(cat, v.top2),
+        v.top3Name || getNomineeDisplayName(cat, v.top3),
+      ].map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','));
+
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `flay-2026-${cat.id}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV-файл експортовано', 'success');
+    }
+
+    function copyAdminTelegramText() {
+      const cat = getCategory(adminCategoryId) || CATEGORIES[0];
+      const standings = computeStandings(cat);
+      const lines = [
+        `FLAY AWARDS 2026 — ${cat.title}`,
+        `Всього бюлетенів: ${adminVotes.length}`,
+        '',
+        ...standings.map((s, idx) => {
+          const displayName = cat.type === 'injury'
+            ? `${s.title} (${s.subtitle})`
+            : s.club
+              ? `${s.name} (${s.club})`
+              : s.name;
+          return `${idx + 1}. ${displayName} — ${s.points} б. (1-ші: ${s.first}, 2-гі: ${s.second}, 3-ті: ${s.third})`;
+        }),
+      ];
+      copyText(lines.join('\n'), 'Підсумок для Telegram скопійовано');
+    }
+
+    /* =========================================================================
+       12. EVENT LISTENERS & BOOTSTRAP
+       ========================================================================= */
+    document.getElementById('nav-brand-btn').addEventListener('click', () => navigate('#menu'));
+    document.getElementById('vote-back-btn').addEventListener('click', () => navigate('#menu'));
+    document.getElementById('voted-back-btn').addEventListener('click', () => navigate('#menu'));
+    document.getElementById('voted-menu-btn').addEventListener('click', () => navigate('#menu'));
+    document.getElementById('admin-back-btn').addEventListener('click', () => navigate('#menu'));
+    document.getElementById('admin-denied-back-btn').addEventListener('click', () => navigate('#menu'));
+    document.getElementById('open-admin-btn').addEventListener('click', () => navigate('#admin'));
+
+    document.getElementById('vote-category-select').addEventListener('change', (e) => {
+      navigate(`#vote/${e.target.value}`);
+    });
+    document.getElementById('voted-category-select').addEventListener('change', (e) => {
+      navigate(`#vote/${e.target.value}`);
+    });
+
+    document.getElementById('admin-refresh-btn').addEventListener('click', () => {
+      subscribeAdminVotes();
+      loadAdminOverviewStats();
+      showToast('Дані оновлено', 'info');
+    });
+
+    document.getElementById('admin-category-select').addEventListener('change', (e) => {
+      adminCategoryId = e.target.value;
+      loadAdminOverviewStats();
+      subscribeAdminVotes();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeConfirmModal();
+    });
+
+    document.getElementById('vote-search-input').addEventListener('input', (e) => {
+      voteSearchQuery = e.target.value || '';
+      const cat = getCategory(activeCategoryId);
+      if (cat) renderNomineesGrid(cat);
+    });
+
+    document.getElementById('sticky-clear-btn').addEventListener('click', () => {
+      const cat = getCategory(activeCategoryId);
+      if (!cat) return;
+      clearDraft(cat.id);
+      renderNomineesGrid(cat);
+      renderStickyDock(cat);
+    });
+
+    document.getElementById('sticky-submit-btn').addEventListener('click', openConfirmModal);
+    document.getElementById('confirm-modal-close').addEventListener('click', closeConfirmModal);
+    document.getElementById('confirm-modal-cancel').addEventListener('click', closeConfirmModal);
+    document.getElementById('confirm-modal-submit').addEventListener('click', handleConfirmedSubmit);
+    document.getElementById('confirm-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'confirm-modal') closeConfirmModal();
+    });
+
+    document.getElementById('admin-login-btn').addEventListener('click', async () => {
+      const user = await handleGoogleSignIn();
+      if (user) {
+        await loadUserBallots(user);
+        renderRoute();
+      }
+    });
+
+    document.getElementById('admin-switch-btn').addEventListener('click', async () => {
+      await handleSignOut();
+      const user = await handleGoogleSignIn();
+      if (user) {
+        await loadUserBallots(user);
+        navigate('#admin');
+      }
+    });
+
+    document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchAdminTab(btn.getAttribute('data-admin-tab')));
+    });
+
+    document.getElementById('admin-search-input').addEventListener('input', () => {
+      const cat = getCategory(adminCategoryId) || CATEGORIES[0];
+      renderAdminBallots(cat);
+    });
+
+    document.getElementById('admin-export-csv-btn').addEventListener('click', exportAdminCsv);
+    document.getElementById('admin-copy-tg-btn').addEventListener('click', copyAdminTelegramText);
+
+    document.getElementById('copy-rules-btn').addEventListener('click', () => {
+      copyText(document.getElementById('firestore-rules-code').textContent, 'Правила безпеки Firestore скопійовано');
+    });
+
+    document.getElementById('enable-offline-btn').addEventListener('click', () => {
+      offlinePreview = true;
+      updateModeIndicators();
+      document.getElementById('firebase-warning-banner').classList.add('hidden');
+      document.getElementById('offline-mode-banner').classList.remove('hidden');
+      renderRoute();
+    });
+
+    window.addEventListener('hashchange', renderRoute);
+
+    // Bootstrap
+    (async () => {
+      renderHeaderAuth();
+      const ready = await initFirebase();
+      updateModeIndicators();
+
+      if (ready && auth && fbAuthApi) {
+        fbAuthApi.getRedirectResult(auth).catch((err) => {
+          if (err && err.code === 'auth/unauthorized-domain') {
+            const host = escapeHtml(window.location.hostname || window.location.host);
+            showFirebaseWarning(
+              'Домен не авторизовано у Firebase',
+              `Додайте домен <code class="px-1.5 py-0.5 rounded bg-black/40 text-gold-300 font-mono">${host}</code> у <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>.`
+            );
+          }
+        });
+
+        fbAuthApi.onAuthStateChanged(auth, async (user) => {
+          currentUser = user;
+          renderHeaderAuth();
+          await loadUserBallots(user);
+          renderRoute();
+        });
+      } else {
+        renderRoute();
+      }
+    })();
+  </script>
+</body>
+</html>
